@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 from . import __version__, acir, report
-from .check import NOT_UNIQUE, UNIQUE, Result, check_program
+from .check import NOT_UNIQUE, UNIQUE, Result, check_with_deadline
 
 
 def _artifacts(target: Path, nargo: str, compile_first: bool) -> list[Path]:
@@ -60,7 +60,7 @@ def main(argv=None) -> int:
             except acir.UnsupportedArtifact as e:
                 results.append(Result(circuit=art.stem, status="UNKNOWN", detail=str(e)))
                 continue
-            r = check_program(prog, art.stem, args.timeout * 1000)
+            r = check_with_deadline(prog, art.stem, args.timeout * 1000)
             for h in r.free_hints:
                 if "path" in h:
                     h["path"] = _relative(h["path"])

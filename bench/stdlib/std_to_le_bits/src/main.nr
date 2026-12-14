@@ -1,1 +1,1 @@
-fn main(a: Field) -> pub [u1; 254] { a.to_le_bits() }
+fn main(a: Field) -> pub [bool; 64] { a.to_le_bits() }

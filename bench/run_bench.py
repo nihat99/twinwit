@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from twinwit import acir  # noqa: E402
-from twinwit.check import check_program  # noqa: E402
+from twinwit.check import check_with_deadline  # noqa: E402
 
 
 def main():
@@ -42,7 +42,7 @@ def main():
         statuses = []
         for art in arts:
             try:
-                r = check_program(acir.load(art), art.stem, args.timeout * 1000)
+                r = check_with_deadline(acir.load(art), art.stem, args.timeout * 1000)
                 statuses.append({"status": r.status, "seconds": round(r.seconds, 2), "detail": r.detail,
                                  "hints": [h.get("function") for h in r.free_hints],
                                  "blackbox": r.blackbox_modelled, "opcodes": r.opcodes})
@@ -52,6 +52,8 @@ def main():
         rows.append(row)
         s = ",".join(x["status"] for x in statuses)
         print(f"{rel:80} nargo_bugs={row['nargo_bugs']} twinwit={s}", flush=True)
+        if args.out:
+            args.out.write_text(json.dumps(rows, indent=2))
     if args.out:
         args.out.write_text(json.dumps(rows, indent=2))
 

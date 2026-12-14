@@ -1,5 +1,5 @@
 [package]
-name = "std_u32_mul_wrapping"
+name = "std_to_be_bytes"
 type = "bin"
 authors = [""]
 

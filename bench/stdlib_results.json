@@ -1,0 +1,274 @@
+[
+  {
+    "project": "std_array_dyn",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.31,
+    "twinwit": [
+      {
+        "status": "UNIQUE",
+        "seconds": 0.32,
+        "detail": "proved: for every input, all constraints force a single output",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 20
+      }
+    ]
+  },
+  {
+    "project": "std_eq_bool",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.33,
+    "twinwit": [
+      {
+        "status": "UNIQUE",
+        "seconds": 0.03,
+        "detail": "proved: for every input, all constraints force a single output",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 5
+      }
+    ]
+  },
+  {
+    "project": "std_field_div",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.3,
+    "twinwit": [
+      {
+        "status": "UNIQUE",
+        "seconds": 0.02,
+        "detail": "proved: for every input, all constraints force a single output",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 3
+      }
+    ]
+  },
+  {
+    "project": "std_field_lt",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.32,
+    "twinwit": [
+      {
+        "status": "UNKNOWN",
+        "seconds": 60.02,
+        "detail": "solver gave up: timeout",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 83
+      }
+    ]
+  },
+  {
+    "project": "std_i32_div",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.45,
+    "twinwit": [
+      {
+        "status": "UNKNOWN",
+        "seconds": 60.02,
+        "detail": "solver gave up: timeout",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 48
+      }
+    ]
+  },
+  {
+    "project": "std_i8_neg_abs",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.43,
+    "twinwit": [
+      {
+        "status": "UNIQUE",
+        "seconds": 0.03,
+        "detail": "proved: for every input, all constraints force a single output",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 20
+      }
+    ]
+  },
+  {
+    "project": "std_poseidon2",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.41,
+    "twinwit": [
+      {
+        "status": "UNIQUE",
+        "seconds": 0.0,
+        "detail": "proved: every output follows from the inputs by propagation",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 5
+      }
+    ]
+  },
+  {
+    "project": "std_sort",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.42,
+    "twinwit": [
+      {
+        "status": "UNKNOWN",
+        "seconds": 60.05,
+        "detail": "solver gave up: timeout",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 112
+      }
+    ]
+  },
+  {
+    "project": "std_sqrt_like_pow",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.49,
+    "twinwit": [
+      {
+        "status": "UNIQUE",
+        "seconds": 0.0,
+        "detail": "proved: every output follows from the inputs by propagation",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 5
+      }
+    ]
+  },
+  {
+    "project": "std_to_be_bytes",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.43,
+    "twinwit": [
+      {
+        "status": "UNKNOWN",
+        "seconds": 60.05,
+        "detail": "solver gave up: timeout",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 484
+      }
+    ]
+  },
+  {
+    "project": "std_to_le_bits",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.47,
+    "twinwit": [
+      {
+        "status": "UNKNOWN",
+        "seconds": 60.0,
+        "detail": "solver gave up: timeout",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 130
+      }
+    ]
+  },
+  {
+    "project": "std_to_le_bytes",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.47,
+    "twinwit": [
+      {
+        "status": "UNKNOWN",
+        "seconds": 60.03,
+        "detail": "solver gave up: timeout",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 484
+      }
+    ]
+  },
+  {
+    "project": "std_u128_divmod",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.46,
+    "twinwit": [
+      {
+        "status": "UNKNOWN",
+        "seconds": 60.01,
+        "detail": "solver gave up: timeout",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 38
+      }
+    ]
+  },
+  {
+    "project": "std_u32_mul",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.48,
+    "twinwit": [
+      {
+        "status": "UNIQUE",
+        "seconds": 0.0,
+        "detail": "proved: every output follows from the inputs by propagation",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 5
+      }
+    ]
+  },
+  {
+    "project": "std_u64_divmod",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.42,
+    "twinwit": [
+      {
+        "status": "UNKNOWN",
+        "seconds": 60.01,
+        "detail": "solver gave up: timeout",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 20
+      }
+    ]
+  },
+  {
+    "project": "std_u64_shifts",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.45,
+    "twinwit": [
+      {
+        "status": "UNKNOWN",
+        "seconds": 75.09,
+        "detail": "solver gave up: hard deadline",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 43
+      }
+    ]
+  },
+  {
+    "project": "std_u8_cast_field",
+    "compiled": true,
+    "nargo_bugs": 0,
+    "compile_s": 0.47,
+    "twinwit": [
+      {
+        "status": "UNKNOWN",
+        "seconds": 60.02,
+        "detail": "solver gave up: timeout",
+        "hints": [],
+        "blackbox": false,
+        "opcodes": 23
+      }
+    ]
+  }
+]

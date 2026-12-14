@@ -1,1 +1,1 @@
-fn main(a: [Field; 3]) -> pub Field { std::hash::poseidon2::Poseidon2::hash(a, 3) }
+fn main(a: [Field; 4]) -> pub [Field; 4] { std::hash::poseidon2_permutation(a) }

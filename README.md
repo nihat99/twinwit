@@ -35,14 +35,15 @@ The linters are fast and cover many patterns, and `twinwit` complements them: it
 ## How it works
 
 1. Read `target/<name>.json` (base64, gzip, msgpack) into a small ACIR model.
-2. Encode the constraints twice, for witness A and witness B, with the same inputs and at least one different output.
+2. Propagate uniqueness without a solver, as Picus does: a witness that is the only unknown in a linear position of a constraint, an `AND`/`XOR` or hash output of known inputs, a memory read from a fully known block, or the output of a folded function that is itself unique, follows from the inputs. If every output follows, the circuit is proved unique at once; otherwise the known witnesses are fixed as equal in both copies.
+3. Encode the constraints twice, for witness A and witness B, with the same inputs and at least one different output.
    - Field elements are integers in `[0, p)`; every `AssertZero` must be 0 mod p.
    - Results of `unconstrained` (Brillig) calls are free variables: a malicious prover controls them.
    - `RANGE`, `AND`, `XOR`, memory (`MemoryInit`/`MemoryOp`) and `Call` (folded functions) are modelled exactly.
    - Other black boxes (Poseidon2, Pedersen/MSM, Keccak, SHA-256, Blake, ECDSA, ...) are uninterpreted functions: deterministic, but otherwise unknown. Input ranges that the backend enforces (for example 128-bit MSM scalar limbs, bytes for hashes) are included.
-3. Add field lemmas the integer solver would not find on its own (P is prime): zero products, cancellation, square roots, the boolean pattern `x*x - x == 0`.
-4. Solve with z3. First a linear over-approximation that often proves uniqueness in milliseconds, then the exact encoding.
-5. Replay any counterexample with an independent, solver-free ACIR evaluator before reporting it.
+4. Add field lemmas the integer solver would not find on its own (P is prime): zero products, cancellation, square roots, the boolean pattern `x*x - x == 0`.
+5. Solve with z3. First a linear over-approximation that often proves uniqueness in milliseconds, then the exact encoding.
+6. Replay any counterexample with an independent, solver-free ACIR evaluator before reporting it.
 
 Verdicts:
 
@@ -62,6 +63,8 @@ python3 -m twinwit check . --format sarif --output twinwit.sarif   # GitHub code
 python3 -m twinwit check . --format json
 ```
 
+Each check runs in a child process with a hard deadline, because z3 does not always stop at its own timeout.
+
 Exit code: 0 all unique, 1 a non-unique output was found, 2 something could not be decided.
 
 ## Tests
@@ -74,6 +77,16 @@ python3 -m unittest -v
 
 `bench/run_bench.py <dir>` runs `nargo`'s built-in checks and `twinwit` on every Nargo project in a directory.
 
+## Benchmarks (13.12.2026, nargo 1.0.0-rc.7, 60 s per circuit)
+
+**Test corpus** (`tests/circuits`, 17 circuits): all verdicts correct, each under 2.1 s. Four vulnerable circuits (`div_vuln`, `bits_vuln`, `sqrt_vuln`, `fold_vuln`) compile without any `bug:` warning from `nargo`'s built-in checks; `twinwit` returns two witnesses for each.
+
+**Noir standard library** (`bench/stdlib`, 17 small wrappers around std functions, all correct by design): 7 `UNIQUE` (equality, field division, signed negation, dynamic arrays, Poseidon2, `pow_32`, checked `u32` multiplication), 10 `UNKNOWN`, **0 `NOT_UNIQUE`**, so no false positives. `sort` is proved in about 100 s with a 120 s limit. The `UNKNOWN` cases are integer division, comparisons, shifts, casts and bit or byte decomposition: they are unique only because range checks stop products from wrapping around p, and z3's integer arithmetic does not find that argument in time. Bound propagation for that pattern is the first item of the roadmap.
+
+**noir-sec** (50 projects): every `main` returns nothing, so `twinwit` reports `NO_OUTPUTS`; those bugs are about what the circuit should prove, not about determinism. `nargo` flags 2 of them.
+
+Results: `bench/stdlib_results.json`. Reproduce with `python3 bench/run_bench.py bench/stdlib --timeout 60 --out results.json`.
+
 ## Limitations (v0.1)
 
 - Only the output-uniqueness property. Circuits that prove knowledge of a secret and return nothing (most "assert"-style circuits) need a specification of intent that no automatic tool has; there `twinwit` reports `NO_OUTPUTS`.
@@ -83,6 +96,7 @@ python3 -m unittest -v
 
 ## Roadmap
 
+- Bound propagation: range-checked values whose products cannot wrap around p, so integer division, comparisons and decompositions are decided quickly.
 - Map every differing witness, not only hint calls, back to source lines.
 - Benchmarks on popular Noir libraries (bignum, sha, ecdsa, merkle, zk-email parts) and comparison with the linters above.
 - A finite-field backend (cvc5) for large circuits, and incremental checks per function.

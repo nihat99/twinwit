@@ -1,5 +1,5 @@
 [package]
-name = "std_to_be_radix16"
+name = "std_u32_mul"
 type = "bin"
 authors = [""]
 

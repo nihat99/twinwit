@@ -6,7 +6,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
-from twinwit import acir, evaluate
+from twinwit import acir, evaluate, propagate
 from twinwit.check import NOT_UNIQUE, UNIQUE, check_program
 from twinwit.encode import Encoder
 
@@ -56,6 +56,23 @@ class Replay(unittest.TestCase):
         values["a"][2] = 4
         with self.assertRaises(evaluate.Rejected):
             evaluate.verify(enc.instances, values)
+
+
+class Propagation(unittest.TestCase):
+    def test_never_marks_a_free_hint_as_determined(self):
+        # In every *_vuln circuit some output is not determined, so propagation must not claim it.
+        for d in sorted(CIRCUITS.iterdir()):
+            if d.name.endswith("_vuln") and (d / "Nargo.toml").exists():
+                with self.subTest(circuit=d.name):
+                    prog = acir.load(artifact(d.name))
+                    known = propagate.determined(prog)
+                    self.assertFalse(set(prog.functions[0].return_values) <= known)
+
+    def test_proves_simple_circuits_without_a_solver(self):
+        for name in ("bitwise_safe", "blake3_safe", "fold_safe"):
+            with self.subTest(circuit=name):
+                prog = acir.load(artifact(name))
+                self.assertTrue(set(prog.functions[0].return_values) <= propagate.determined(prog))
 
 
 if __name__ == "__main__":

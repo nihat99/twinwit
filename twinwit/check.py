@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 import z3
 
-from . import acir, evaluate
+from . import acir, evaluate, propagate
 from .encode import Encoder
 from .field import fmt
 from .names import opcode_location, witness_names
@@ -83,6 +83,15 @@ def check_program(program: acir.Program, name: str, timeout_ms: int = 30_000) ->
 
     inputs = sorted(set(main.private_params + main.public_params))
 
+    # 0. Uniqueness propagation: often a proof on its own, and it simplifies the SMT queries.
+    known = propagate.determined(program)
+    if set(main.return_values) <= known:
+        res.status = UNIQUE
+        res.verified = True
+        res.detail = "proved: every output follows from the inputs by propagation"
+        res.seconds = time.time() - t0
+        return res
+
     def build(mode: str):
         enc = Encoder(program, mode)
         a = enc.instantiate("a")
@@ -90,8 +99,9 @@ def check_program(program: acir.Program, name: str, timeout_ms: int = 30_000) ->
         enc.cross_lemmas(a, b)
         solver = z3.Solver()
         solver.add(*enc.constraints)
-        for w in inputs:
-            solver.add(a.env[w] == b.env[w])
+        for w in sorted(known):
+            if w in a.env and w in b.env:
+                solver.add(a.env[w] == b.env[w])
         solver.add(z3.Or([a.env[r] != b.env[r] for r in main.return_values]))
         return enc, a, b, solver
 
@@ -152,4 +162,38 @@ def check_program(program: acir.Program, name: str, timeout_ms: int = 30_000) ->
         res.outputs.append({"name": names.get(r, f"w{r}"), "a": fmt(va[r]), "b": fmt(vb[r]), "differs": va[r] != vb[r]})
 
     res.free_hints = _differing_hints(program, enc, values_by_ns)
+    return res
+
+
+def _worker(conn, program, name, timeout_ms):
+    try:
+        conn.send(check_program(program, name, timeout_ms))
+    except Exception as e:  # report, never hang the parent
+        conn.send(Result(circuit=name, status=UNKNOWN, detail=f"internal error: {e!r}"))
+    finally:
+        conn.close()
+
+
+def check_with_deadline(program: acir.Program, name: str, timeout_ms: int = 30_000) -> Result:
+    """check_program in a child process that is killed if z3 ignores its own timeout."""
+    import multiprocessing as mp
+
+    ctx = mp.get_context("fork")
+    parent, child = ctx.Pipe(duplex=False)
+    t0 = time.time()
+    proc = ctx.Process(target=_worker, args=(child, program, name, timeout_ms), daemon=True)
+    proc.start()
+    child.close()
+    grace = timeout_ms / 1000 + 15
+    res = parent.recv() if parent.poll(grace) else None
+    if proc.is_alive():
+        proc.kill()
+    proc.join()
+    if res is None:
+        main = program.functions[0]
+        res = Result(circuit=name, status=UNKNOWN, noir_version=program.noir_version,
+                     detail="solver gave up: hard deadline",
+                     opcodes=sum(len(f.opcodes) for f in program.functions),
+                     witnesses=main.max_witness() + 1)
+        res.seconds = time.time() - t0
     return res
