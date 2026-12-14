@@ -1,0 +1,18 @@
+[project]
+name = "twinwit"
+version = "0.1.0"
+description = "Find twin witnesses in Noir circuits: SMT check that circuit outputs are uniquely determined by inputs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT OR Apache-2.0"
+dependencies = ["z3-solver>=4.12", "msgpack>=1.0"]
+
+[project.scripts]
+twinwit = "twinwit.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["twinwit"]

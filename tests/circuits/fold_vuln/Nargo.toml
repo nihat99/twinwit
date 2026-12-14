@@ -1,0 +1,6 @@
+[package]
+name = "fold_vuln"
+type = "bin"
+authors = [""]
+
+[dependencies]

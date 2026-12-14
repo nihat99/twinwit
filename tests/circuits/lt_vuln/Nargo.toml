@@ -1,0 +1,6 @@
+[package]
+name = "lt_vuln"
+type = "bin"
+authors = [""]
+
+[dependencies]

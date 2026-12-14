@@ -1,0 +1,6 @@
+[package]
+name = "std_u64_divmod"
+type = "bin"
+authors = [""]
+
+[dependencies]

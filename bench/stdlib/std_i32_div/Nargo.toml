@@ -1,0 +1,6 @@
+[package]
+name = "std_i32_div"
+type = "bin"
+authors = [""]
+
+[dependencies]

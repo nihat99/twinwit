@@ -1,0 +1,6 @@
+[package]
+name = "std_sqrt_like_pow"
+type = "bin"
+authors = [""]
+
+[dependencies]

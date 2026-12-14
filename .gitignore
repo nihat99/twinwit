@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.sarif
+# compiled artifacts of the benchmark wrappers are rebuilt by bench/run_bench.py
+bench/stdlib/*/target/
+# working drafts, not part of the public repo
+APPLICATION.md
+docs/PLAN.md

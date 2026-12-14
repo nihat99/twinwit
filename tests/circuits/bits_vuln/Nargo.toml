@@ -1,0 +1,6 @@
+[package]
+name = "bits_vuln"
+type = "bin"
+authors = [""]
+
+[dependencies]

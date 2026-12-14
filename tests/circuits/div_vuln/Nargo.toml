@@ -1,0 +1,6 @@
+[package]
+name = "div_vuln"
+type = "bin"
+authors = [""]
+
+[dependencies]

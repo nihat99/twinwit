@@ -1,0 +1,6 @@
+[package]
+name = "std_u32_mul_wrapping"
+type = "bin"
+authors = [""]
+
+[dependencies]

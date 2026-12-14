@@ -1,0 +1,6 @@
+[package]
+name = "std_array_dyn"
+type = "bin"
+authors = [""]
+
+[dependencies]

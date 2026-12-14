@@ -1,0 +1,6 @@
+[package]
+name = "fold_safe"
+type = "bin"
+authors = [""]
+
+[dependencies]

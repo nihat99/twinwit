@@ -1,0 +1,6 @@
+[package]
+name = "free_out_vuln"
+type = "bin"
+authors = [""]
+
+[dependencies]

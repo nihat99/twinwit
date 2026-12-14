@@ -1,0 +1,6 @@
+[package]
+name = "iszero_vuln"
+type = "bin"
+authors = [""]
+
+[dependencies]

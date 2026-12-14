@@ -1,0 +1,6 @@
+[package]
+name = "std_eq_bool"
+type = "bin"
+authors = [""]
+
+[dependencies]

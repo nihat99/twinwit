@@ -1,0 +1,6 @@
+[package]
+name = "std_i8_neg_abs"
+type = "bin"
+authors = [""]
+
+[dependencies]

@@ -1,0 +1,6 @@
+[package]
+name = "struct_mem_safe"
+type = "bin"
+authors = [""]
+
+[dependencies]

@@ -1,0 +1,6 @@
+[package]
+name = "std_u64_shifts"
+type = "bin"
+authors = [""]
+
+[dependencies]

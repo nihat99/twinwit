@@ -1,0 +1,6 @@
+[package]
+name = "iszero_safe"
+type = "bin"
+authors = [""]
+
+[dependencies]

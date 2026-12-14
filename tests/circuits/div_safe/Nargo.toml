@@ -1,0 +1,6 @@
+[package]
+name = "div_safe"
+type = "bin"
+authors = [""]
+
+[dependencies]

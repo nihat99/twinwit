@@ -1,0 +1,6 @@
+[package]
+name = "sqrt_vuln"
+type = "bin"
+authors = [""]
+
+[dependencies]
